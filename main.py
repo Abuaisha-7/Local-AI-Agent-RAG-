@@ -1,5 +1,6 @@
 from langchain_ollama.llms import OllamaLLM
 from langchain_core.prompts import ChatPromptTemplate
+from vector import retriever
 
 model = OllamaLLM(model="qwen2.5-coder:1.5b")
 
@@ -24,6 +25,8 @@ while True:
     if question.lower() == 'q':
         break
 
+
+    reviews = retriever.invoke(question)
     result = chain.invoke({"reviews":[], "question": question})
 
     print(result)  
